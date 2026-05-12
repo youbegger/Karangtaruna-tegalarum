@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karang Taruna Dusun Tegal Arum</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header dengan Background Opacity */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('backgrounnd.jpeg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        /* Social Media Section */
+        .social-section {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem 3rem;
+            border-radius: 20px;
+            margin-top: 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .social-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #ffd700;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            padding: 1rem;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            min-width: 120px;
+        }
+
+        .social-link:hover {
+            transform: translateY(-10px) scale(1.05);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .social-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+        }
+
+        .social-label {
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-align: center;
+        }
+
+       
+    
+
+        /* Instagram */
+        .social-link.instagram .social-icon {
+            background: linear-gradient(45deg, #E4405F, #F77737);
+        }
+
+        /* WhatsApp */
+        .social-link.whatsapp .social-icon {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+        }
+
+       
+        
+
+        /* TikTok */
+        .social-link.tiktok .social-icon {
+            background: linear-gradient(45deg, #000000, #FF0050);
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(0, 50, 100, 0.95);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li {
+            margin: 0 2rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ffd700;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            display: none;
+            padding: 4rem 0;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #003366;
+        }
+
+        /* Members Grid */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .member-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .member-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .member-card img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 4px solid #003366;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* UMKM */
+        .umkm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .umkm-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .umkm-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .umkm-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .umkm-info {
+            padding: 1.5rem;
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        /* Form Ulasan */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #003366;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #003366;
+        }
+
+        .btn {
+            background: #003366;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+
+        .reviews-list {
+            margin-top: 2rem;
+        }
+
+        .review-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #003366;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            .social-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .social-section {
+                padding: 1.5rem;
+            }
+        }
+
+        section.active {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home" onclick="showSection('home')">Home</a></li>
+            <li><a href="#struktur" onclick="showSection('struktur')">Struktur Keanggotaan</a></li>
+            <li><a href="#kegiatan" onclick="showSection('kegiatan')">Kegiatan</a></li>
+            <li><a href="#umkm" onclick="showSection('umkm')">UMKM</a></li>
+            <li><a href="#ulasan" onclick="showSection('ulasan')">Ulasan</a></li>
+            <li><a href="#kolaborasi" onclick="showSection('kolaborasi')">Kolaborasi</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section dengan Social Media -->
+    <section id="home" class="hero active">
+        <div class="hero-content">
+            <h1>Karang Taruna</h1>
+            <p>Dusun tegal Arum - Bersatu Kita Wujudkan Desa Sejahtera</p>
+            
+            <!-- Social Media Section -->
+            <div class="social-section">
+                <h3>Ikuti Kami di Media Sosial</h3>
+                <div class="social-links">
+                    >
+                    <a href="https://instagram.com/oppta_cmiw" target="_blank" class="social-link instagram" title="Instagram">
+                        <div class="social-icon">📷</div>
+                        <span class="social-label">@oppta_cmiw</span>
+                    </a>
+                    <a href="https://wa.me/62887437697025" target="_blank" class="social-link whatsapp" title="WhatsApp">
+                        <div class="social-icon">💬</div>
+                        <span class="social-label">Chat WA</span>
+                    
+                    </a>
+                    <a href="https://tiktok.com/@Viccorizkyalfadli" target="_blank" class="social-link tiktok" title="TikTok">
+                        <div class="social-icon">🎵</div>
+                        <span class="social-label">@Viccorizkyalfadli</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sisanya sama seperti sebelumnya -->
+    <!-- Struktur Keanggotaan -->
+    <section id="struktur">
+        <div class="container">
+            <h2>Struktur Keanggotaan</h2>
+            <div class="members-grid">
+                <div class="member-card">
+                    <img src="pas photo.png" alt="Ketua">
+                    <h3>Ardian susilo</h3>
+                    <p><strong>Ketua Karang Taruna</strong></p>
+                    <p>Telp: 0857-8963-1226</p>
+                </div>
+                <div class="member-card">
+                    <img src="pas photo.png" alt="Sekretaris">
+                    <h3>WIndy putry Bastian</h3>
+                    <p><strong>Sekretaris</strong></p>
+                    <p>Telp: 0895-8025-27900</p>
+                </div>
+                <div class="member-card">
+                    <img src="pas photo.png" alt="Bendahara">
+                    <h3>Pipit Wulan Lestari</h3>
+                    <p><strong>Bendahara</strong></p>
+                    <p>Telp: 0823-7794-2768</p>
+                </div>
+                <div class="member-card">
+                    <img src="pas photo.png" alt="Wakil Ketua">
+                    <h3>Wildan Aji Bastian</h3>
+                    <p><strong>Wakil Ketua</strong></p>
+                    <p>Telp: 0813-2722-7235</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kegiatan -->
+    <section id="kegiatan">
+        <div class="container">
+            <h2>Kegiatan Kami</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Bakti Sosial">
+                    <div class="gallery-overlay">
+                        <h3>Bakti Sosial</h3>
+                        <p>Pembersihan lingkungan desa</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Pelatihan">
+                    <div class="gallery-overlay">
+                        <h3>Pelatihan UMKM</h3>
+                        <p>Pengembangan keterampilan warga</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1558618047-3c8c76bbb17e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Gotong Royong">
+                    <div class="gallery-overlay">
+                        <h3>Gotong Royong</h3>
+                        <p>Pembangunan infrastruktur desa</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80" alt="Workshop">
+                    <div class="gallery-overlay">
+                        <h3>Workshop Kewirausahaan</h3>
+                        <p>Pengembangan ekonomi desa</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UMKM -->
+    <section id="umkm">
+        <div class="container">
+            <h2>Produk UMKM Desa</h2>
+            <div class="umkm-grid">
+                <div class="umkm-card">
+                    <img src="https://images.unsplash.com/photo-1574169208507-84376144848b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Kerajinan Tangan">
+                    <div class="umkm-info">
+                        <h3>Kerajinan Bambu</h3>
+                        <p>Anyaman bambu berkualitas tinggi</p>
+                        <p><strong>Hubungi:</strong> Ibu Sari (0812-1234-5678)</p>
+                    </div>
+                </div>
+                <div class="umkm-card">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Makanan">
+                    <div class="umkm-info">
+                        <h3>Snack Khas Desa</h3>
+                        <p>Keripik tempe dan pisang premium</p>
+                        <p><strong>Hubungi:</strong> Pak Joko (0813-2345-6789)</p>
+                    </div>
+                </div>
+                <div class="umkm-card">
+                    <img src="https://images.unsplash.com/photo-1541599468178-1c9b7bd514a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Pertanian">
+                    <div class="umkm-info">
+                        <h3>Produk Pertanian Organik</h3>
+                        <p>Sayuran segar dan rempah organik</p>
+                        <p><strong>Hubungi:</strong> Bu Wulan (0814-3456-7890)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ulasan -->
+    <section id="ulasan">
+        <div class="container">
+            <h2>Kritik & Saran</h2>
+            <div class="form-container">
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label for="name">Nama:</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ulasan">Ulasan/Kritik/Saran:</label>
+                        <textarea id="ulasan" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Kirim Ulasan</button>
+                </form>
+            </div>
+            <div class="reviews-list" id="reviewsList">
+                <!-- Ulasan akan muncul di sini -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Kolaborasi -->
+    <section id="kolaborasi">
+        <div class="container">
+            <h2>Kolaborasi & Kerja Sama</h2>
+            <div class="contact-info">
+                <h3>Yuk Berkolaborasi Bersama Kami!</h3>
+                <p><strong>WhatsApp:</strong> 0887-437-697-025</p>
+                <p><strong>Email:</strong> karangtaruna@tegalarum.com</p>
+                <p><strong>Alamat:</strong>Jl pematang awi,dusun tegal arum ,Desa DURIAN</p>
+                <p>Kami terbuka untuk berbagai bentuk kolaborasi untuk kemajuan desa!</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Review form submission
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const review = document.getElementById('ulasan').value;
+            
+            const reviewItem = document.createElement('div');
+            reviewItem.className = 'review-item';
+            reviewItem.innerHTML = `
+                <h4>${name}</h4>
+                <p>${review}</p>
+                <small>${new Date().toLocaleDateString('id-ID')}</small>
+            `;
+            
+            const reviewsList = document.getElementById('reviewsList');
+            reviewsList.insertBefore(reviewItem, reviewsList.firstChild);
+            this.reset();
+            alert('Terima kasih atas ulasan Anda!');
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Active nav link highlighting
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.forEach(l => l.style.color = 'white');
+                this.style.color = '#ffd700';
+            });
+        });
+    </script>
+</body>
+</html>
